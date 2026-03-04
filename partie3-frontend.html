@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des tâches</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        input {
+            padding: 8px;
+            margin-bottom: 20px;
+            width: 300px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        #aucunResultat {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Recherche des tâches</h2>
+
+    <input 
+        type="search" 
+        id="recherche" 
+        placeholder="Rechercher par nom ou projet..."
+    >
+
+    <div id="contenu">
+        <h3>Liste des tâches</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom de la tâche</th>
+                    <th>Projet</th>
+                    <th>Priorité</th>
+                    <th>Raison du blocage</th>
+                </tr>
+            </thead>
+            <tbody id="tasktableau">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Message si aucun résultat -->
+    <div id="aucunResultat">
+        Aucun résultat trouvé.
+    </div>
+
+    <script>
+        const taches = [
+            {
+                name: "Configurer le serveur",
+                project: "Implémentation Client A",
+                priority: 1,
+                block_reason: "En attente des accès"
+            },
+            {
+                name: "Rédiger la documentation",
+                project: "Projet interne",
+                priority: 3,
+                block_reason: "Manque d'informations"
+            },
+            {
+                name: "Mettre à jour le schéma",
+                project: "Implémentation Client B",
+                priority: 2,
+                block_reason: "Décision métier en attente"
+            }
+        ];
+
+        const recherche = document.getElementById("recherche");
+        const tableau = document.getElementById("tasktableau");
+        const contenu = document.getElementById("contenu");
+        const aucunResultat = document.getElementById("aucunResultat");
+
+        function Affichage() {
+            const motRechercher = recherche.value.toLowerCase();
+
+            const tachesFiltrer = taches.filter(task =>
+                task.name.toLowerCase().includes(motRechercher) ||
+                task.project.toLowerCase().includes(motRechercher)
+            );
+
+            if (tachesFiltrer.length === 0) {
+                contenu.style.display = "none";
+                aucunResultat.style.display = "block";
+                return;
+            }
+            contenu.style.display = "block";
+            aucunResultat.style.display = "none";
+
+            tableau.innerHTML = tachesFiltrer
+                .map(task => `
+                    <tr>
+                        <td>${task.name}</td>
+                        <td>${task.project}</td>
+                        <td>${task.priority}</td>
+                        <td>${task.block_reason}</td>
+                    </tr>
+                `)
+                .join("");
+        }
+
+        recherche.addEventListener("input", Affichage);
+        Affichage();
+    </script>
+
+</body>
+</html>
